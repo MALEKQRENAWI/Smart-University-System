@@ -1,0 +1,6 @@
+<?php
+require_once "config.php"; require_once "includes/functions.php"; require_login();
+$s=$pdo->prepare("SELECT c.code,c.title,g.grade,g.semester FROM grades g JOIN courses c ON c.id=g.course_id WHERE g.user_id=? ORDER BY g.id DESC"); $s->execute([$_SESSION["user_id"]]); $grades=$s->fetchAll();
+$pageTitle="Grades | Smart University"; require "includes/header.php";
+?>
+<div class="app-layout"><?php require "includes/sidebar.php"; ?><main class="main-content"><header class="topbar"><div><p class="eyebrow">ACADEMIC PERFORMANCE</p><h1>My grades</h1></div></header><section class="panel"><div class="panel-head"><h2>Published results</h2></div><?php if(!$grades): ?><div class="empty-state">No grades have been published for your account yet.</div><?php else: ?><div class="table-wrap"><table><thead><tr><th>COURSE CODE</th><th>COURSE</th><th>SEMESTER</th><th>GRADE</th></tr></thead><tbody><?php foreach($grades as $g): ?><tr><td><?= e($g["code"]) ?></td><td><?= e($g["title"]) ?></td><td><?= e($g["semester"]) ?></td><td><span class="grade-badge"><?= e($g["grade"]) ?></span></td></tr><?php endforeach; ?></tbody></table></div><?php endif; ?></section></main></div><?php require "includes/footer.php"; ?>
